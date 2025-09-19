@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Strength Checker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        form {
+            margin-bottom: 20px;
+        }
+        input[type="password"] {
+            padding: 10px;
+            width: 100%;
+            box-sizing: border-box;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        #result {
+            font-size: 18px;
+            text-align: center;
+            padding: 10px;
+            border-radius: 4px;
+        }
+        .weak { background-color: #ffdddd; color: #d00; }
+        .medium { background-color: #fff4cc; color: #cc8800; }
+        .strong { background-color: #ddffdd; color: #008800; }
+    </style>
+</head>
+<body>
+    <h1>Password Strength Checker</h1>
+    <p>Enter a password below to check its strength. This runs entirely in your browser—no data is sent anywhere.</p>
+    <form onsubmit="return false;">
+        <input type="password" id="password" placeholder="Enter your password" oninput="checkStrength()">
+    </form>
+    <div id="result"></div>
+
+    <script>
+        function checkStrength() {
+            const password = document.getElementById('password').value;
+            const result = document.getElementById('result');
+            let strength = 0;
+
+            // Length checks
+            if (password.length >= 8) strength++;
+            if (password.length >= 12) strength++;
+
+            // Character type checks
+            if (/[A-Z]/.test(password)) strength++; // Uppercase
+            if (/[a-z]/.test(password)) strength++; // Lowercase
+            if (/\d/.test(password)) strength++;    // Digits
+            if (/[!@#$%^&*(),.?":{}|<>]/.test(password)) strength++; // Special characters
+
+            // Determine strength level
+            let level = '';
+            let className = '';
+            if (strength < 3) {
+                level = 'Weak';
+                className = 'weak';
+            } else if (strength < 5) {
+                level = 'Medium';
+                className = 'medium';
+            } else {
+                level = 'Strong';
+                className = 'strong';
+            }
+
+            result.textContent = level ? `Strength: ${level}` : '';
+            result.className = className;
+        }
+    </script>
+</body>
+</html>
